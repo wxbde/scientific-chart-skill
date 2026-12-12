@@ -2,6 +2,21 @@
 
 所有输入为合成示例/本地构造数据，非平台正式案例。结果证明接口与流程可运行、真检查生效；平台固定案例的质量与增益以平台对照结果为准。
 
+## v1.1.0 新增自测（按评分标准多轮优化）
+
+| 自测项 | 输入 | 结果 |
+|---|---|---|
+| 科学实体假检查修复 | vocab={EGFR,TP53,MAPK1}, 图面写 `EGF-R` | `scientific_entities_checked` **fail**（EGF-R→应为EGFR）；旧版写死 pass 已修复 |
+| 误差线数值溯源反例 | spec 某图元 error 改为 99.9 | `error_value_traceable` **fail**（SVG误差0.6≠spec99.9） |
+| 标注出画布反例 | 某 `<text>` y 改 9999 | `annotations_within_canvas` **fail**（canvas=960x640） |
+| 占位标题反例 | title=TODO, x/y 空 | `labels_not_placeholder` **fail** |
+| 正常样例回归 | 最小样例 + vocab | 21/21 通过（含 4 项新检查），无误伤 |
+| 增益对照 | 同一 data.csv, naive 基线 vs Skill | `compare_report.json` 9/9 维度客观改善 |
+| 稳定性 | 4 图型/规模×2 次 | `stability_report.json` 4/4 stable，两次映射指纹一致 |
+| 占位检查不误伤短标签 | scatter x_label=X/y_label=Y | `labels_not_placeholder` pass（单字符合法轴标签） |
+
+## v1.0.0 基线自测
+
 | 自测项 | 输入 | 结果 |
 |---|---|---|
 | 最小流水线 | `data.csv` + `chart_config.json`（grouped_bar） | 8 图元，17/17 校验通过，`overall=pass`；SVG 8 个 `<rect>` 带完整 data-* 溯源属性，文字 `<text>` 可编辑 |
