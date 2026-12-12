@@ -30,7 +30,7 @@ from common import RunLogger, read_json, sha256_file, utc_now, write_json  # noq
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
-PIPELINE_VERSION = "1.0.0"
+PIPELINE_VERSION = "1.1.0"
 
 
 def _step(logger: RunLogger, name: str, script: str, extra: List[str], vl: Dict[str, Any]) -> int:
@@ -173,6 +173,18 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
     }
     write_json(out / "verification.json", verification)
 
+    # 使用增益客观对照：同一源数据上 naive 基线 vs Skill 产物（可核验证据，非平台分数）
+    if not args.skip_compare:
+        cmp_extra = ["--spec", spec_final, "--svg", svg, "--validation", validation,
+                     "--export-report", export_rep if Path(export_rep).exists() else "",
+                     "--dataset", dataset, "--source", args.source,
+                     "--out", str(out / "compare_report.json")]
+        # export_report 缺失时跳过该参数传入（脚本内已容错）
+        cmp_extra = [x for i, x in enumerate(cmp_extra) if not (x == "--export-report" and (i + 1 >= len(cmp_extra) or not cmp_extra[i + 1]))]
+        rc = _step(logger, "baseline_compare", "baseline_compare.py", cmp_extra, vl)
+        if rc != 0:
+            logger.warn("baseline_compare 失败，不影响主产物")
+
     vl["status"] = "completed" if verification["overall"] in ("pass", "pass_with_warnings") else "needs_review"
     vl["finished_at"] = utc_now()
     write_json(out / "version_log.json", vl)
@@ -201,6 +213,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dpi", type=int, default=300)
     ap.add_argument("--skip-edit", action="store_true")
     ap.add_argument("--skip-export", action="store_true")
+    ap.add_argument("--skip-compare", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--case-id", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     v = run(args)
