@@ -180,7 +180,7 @@ def _copy_artifacts(run_dir: Path, out_dir: Path) -> List[str]:
     names = ("dataset.json", "chart_spec.json", "deck_spec_edited.json", "figure.svg",
              "figure.pdf", "export_report.json", "validation.json", "evidence_map.json",
              "verification.json", "version_log.json", "run.log", "edit_report.json",
-             "revision_diff.json")
+             "revision_diff.json", "compare_report.json")
     copied = []
     for name in names:
         src = run_dir / name
@@ -387,6 +387,7 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
         ("validation.json", "标注/数值/可编辑性真校验"),
         ("version_log.json", "脚本/配置哈希与步骤耗时"),
         ("figure.svg", "可编辑矢量源（图元带源数据属性）"),
+        ("compare_report.json", "使用增益客观对照（naive 基线 vs Skill 产物）"),
     ):
         if (out_dir / name).exists():
             result["change_records"].append(desc)
