@@ -12,6 +12,10 @@
 - `legend_series_aligned`：图例 `data-series` 集合 = series field 集合，且覆盖所有图元系列。
 - `error_bar_present_in_svg`：有误差列的图元在 SVG 中有 `data-error` 与误差线。
 - `error_bar_meaning_declared`：误差线含义已声明（notes 或 error_field）。
+- `error_value_traceable`：有误差线的图元，SVG `data-error` 必须等于 spec error，且与源误差列对应行数值一致。
+- `scientific_entities_checked`（提供 vocab 时）：图面文字的科学实体拼写与词表一致，别名/编辑距离≤1 近形错拼被抓出（如 EGF-R→EGFR）；不提供词表时不加入本项。
+- `annotations_within_canvas`：所有 `<text>` 坐标须在画布 viewBox 内（防图例/标注画到画布外却 pass）。
+- `labels_not_placeholder`：标题/轴标签不得为 TODO/示例/占位/空（单字符轴标签如 X/Y 合法）。
 - `significance_marked`（按需）：出现 `*`/`P<`/`P=`/`ns`/显著性。
 - `sample_size_marked`（按需）：出现 `n=数字`。
 
