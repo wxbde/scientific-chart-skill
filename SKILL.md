@@ -77,10 +77,14 @@ python scripts/harbor_run.py --case-json /input/case.json --out-dir /app/output 
 4. **预览**（`render_preview.py`）：PIL 按同一 spec 渲染 PNG（默认 300dpi、sRGB）与 PDF，记录分辨率/色彩空间/字体文件；长标签截断、图例横排避免遮挡柱顶、脚注与轴标签分离。
 5. **真校验**（`validate_chart.py`）：不是"文件存在"式假检查，而是逐图元比对 SVG `data-value` ↔ spec ↔ 源数据 row/col/value + 源哈希一致性；检查轴/单位/图例↔系列 field/误差线/显著性/样本量、SVG 无位图无转曲、字体非默认、导出分辨率与色彩空间。失败项写入 `validation.json.checks[].status=fail`。
 6. **按指令编辑与版本链**（`edit_chart.py`）：支持 set_title/set_x_label/set_y_label/set_note/set_footnote/set_style_preset/set_palette/require_significance/require_sample_size/drop_series/rename_series/change_chart_type/set_value_columns。禁止直接改数值（会篡改数据），拒绝并写明原因。每次编辑写 `revisions/vNNN_spec.json` 与 `revision_diff.json`（changed_keys + unified diff），支持 `--rollback-to vNNN`。编辑只改样式/标注/映射，图元 row/col/value 与源哈希保持不变。
+7. **科学实体真核对**（`validate_chart.scientific_entities_checked`）：提供 `--vocab` 时，从图面全部文字提取实体 token，用别名表 + 编辑距离≤1 近形检测错拼（如 EGF-R→EGFR），替换旧的"写死 pass"假检查。
+8. **使用增益客观对照**（`baseline_compare.py`）：在同一源数据上生成 naive 基线画法 vs Skill 产物，从实际文件算 9 维差异，产出 `compare_report.json`（含诚实边界声明，不伪造平台分数）。
+9. **运行稳定性自测**（`stability_test.py`）：4 图型/规模×2 次，校验 pass + 可编辑 SVG + 图元映射指纹一致（4/4）。
 
 ## 验收自查清单
 
-- `validation.json.overall` 为 `pass`，`passed == total_checks`；
+- `validation.json.overall` 为 `pass`，`passed == total_checks`（含 `error_value_traceable`/`annotations_within_canvas`/`labels_not_placeholder`；提供 vocab 时含 `scientific_entities_checked`）；
+- `compare_report.json` 存在且 `improved_dimensions` 接近 `total_dimensions`（增益对照）；
 - `evidence_map.json.primitives` 每条含 row/col/field/value，条数 = 图上图元数；
 - `figure.svg` 含 `data-source-sha256` 与 `data-value`，`grep '<text'` 数量 ≥ 3（文字可编辑）；
 - `export_report.json.dpi >= 300`、`color_space` 为 sRGB/RGB、`cjk_safe=true`；
