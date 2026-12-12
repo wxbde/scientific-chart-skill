@@ -1,0 +1,62 @@
+{
+  "versions": [
+    {
+      "version": "v001",
+      "instruction": {
+        "action": "set_title",
+        "value": "编辑后：基因型对表达量的影响（%）"
+      },
+      "changed_keys": [
+        "annotation_overrides",
+        "edited_at"
+      ],
+      "unified": "--- before\n+++ after\n@@ -1,7 +1,10 @@\n {\n-  \"annotation_overrides\": {},\n+  \"annotation_overrides\": {\n+    \"title\": \"编辑后：基因型对表达量的影响（%）\"\n+  },\n   \"built_at\": \"2026-12-12T15:32:54+08:00\",\n   \"chart_type\": \"grouped_bar\",\n+  \"edited_at\": \"2026-12-12T15:32:55+08:00\",\n   \"error_field\": \"误差\",\n   \"label_field\": \"分组\",\n   \"notes\": \"数据为示例；误差为示例标准差。样本量 n=3。误差线表示标准差。\","
+    },
+    {
+      "version": "v002",
+      "instruction": {
+        "action": "set_style_preset",
+        "value": "cell"
+      },
+      "changed_keys": [
+        "style_preset"
+      ],
+      "unified": "--- before\n+++ after\n@@ -173,7 +173,7 @@\n     \"sha256\": \"4eb052947e40943402af00caa88f86ca6c02169e02a3d0cf11aba8db291ebb8d\",\n     \"sheet\": null\n   },\n-  \"style_preset\": \"nature\",\n+  \"style_preset\": \"cell\",\n   \"title\": \"不同基因型处理组的相对表达量（%）\",\n   \"value_fields\": [\n     \"处理组\","
+    },
+    {
+      "version": "v003",
+      "instruction": {
+        "action": "require_sample_size",
+        "value": true
+      },
+      "changed_keys": [
+        "require_sample_size"
+      ],
+      "unified": "--- before\n+++ after\n@@ -146,6 +146,7 @@\n       \"value\": 10.1\n     }\n   ],\n+  \"require_sample_size\": true,\n   \"schema\": \"chart_spec/v1\",\n   \"series\": [\n     {"
+    },
+    {
+      "version": "v004",
+      "instruction": {
+        "action": "set_footnote",
+        "value": "误差线为标准差，样本量 n=3；编辑演示，数据未改。"
+      },
+      "changed_keys": [
+        "annotation_overrides"
+      ],
+      "unified": "--- before\n+++ after\n@@ -1,5 +1,6 @@\n {\n   \"annotation_overrides\": {\n+    \"footnote\": \"误差线为标准差，样本量 n=3；编辑演示，数据未改。\",\n     \"title\": \"编辑后：基因型对表达量的影响（%）\"\n   },\n   \"built_at\": \"2026-12-12T15:32:54+08:00\","
+    },
+    {
+      "version": "v005",
+      "instruction": {
+        "action": "rename_series",
+        "from": "对照组",
+        "to": "野生对照"
+      },
+      "changed_keys": [
+        "series"
+      ],
+      "unified": "--- before\n+++ after\n@@ -160,10 +160,11 @@\n     },\n     {\n       \"color_index\": 1,\n+      \"display_name\": \"野生对照\",\n       \"error_field\": \"误差\",\n       \"field\": \"对照组\",\n       \"index\": 1,\n-      \"name\": \"对照组\",\n+      \"name\": \"野生对照\",\n       \"unit\": \"\"\n     }\n   ],"
+    }
+  ],
+  "count": 5
+}

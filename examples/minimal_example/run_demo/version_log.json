@@ -1,0 +1,153 @@
+{
+  "pipeline_version": "1.0.0",
+  "started_at": "2026-12-12T15:32:53+08:00",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "inputs": {
+    "source": "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\examples\\minimal_example\\data.csv",
+    "source_sha256": "4eb052947e40943402af00caa88f86ca6c02169e02a3d0cf11aba8db291ebb8d",
+    "chart_type": "bar",
+    "title": null,
+    "value_columns": null,
+    "label_column": null,
+    "error_column": null,
+    "style_preset": "default",
+    "config": "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\examples\\minimal_example\\chart_config.json",
+    "instructions": "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\examples\\minimal_example\\edit_instructions.json",
+    "annotations": null,
+    "dpi": 300
+  },
+  "configs": {
+    "style_presets": "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\config\\style_presets.json",
+    "style_presets_sha256": "e440216a003d5a8fbe113930455858526151c8fb4d8e2e451337b86bc8526fa0"
+  },
+  "script_hashes": {
+    "build_chart.py": "99018eaaffc983dd3ea07eed2a7721591b0ab443dfa9b9afc70d0f9597bd140d",
+    "common.py": "d611aa1a9e64f1156d2fa464f39d95c13fc8bbd35c698e51fed5b9c0a9bce9ef",
+    "edit_chart.py": "e9610659429ede2023f1090258e00d3dec1018e6443bbd9c8223b1d98ca2f65d",
+    "harbor_run.py": "38872706f6ffbc552cb8d372b4b6b6170bfe3f5697d089b19e2a6a55d8a07655",
+    "read_source.py": "56f00b28a1e4cd7126334890e4bf59ddbf16d6dcb21f5edbf94b92d9d98d0d2e",
+    "render_preview.py": "81fd5529f86a9cd552e80833470dcec79b12271e1d1bb8b735485bf80a864d04",
+    "render_svg.py": "2e93a0f226e653c30da9f3ef55505110778478112ac81d725f5d70f349cfc10b",
+    "run_pipeline.py": "cd1cf82695bfbb8b975550ad09e8c25d40985c4f07c9f03431bcceaef48935b1",
+    "validate_chart.py": "bb85631a4467aaae76ad5db8b114d2ca4370b96e53c343f77a4e7061c17cc33d"
+  },
+  "steps": [
+    {
+      "name": "read_source",
+      "script": "read_source.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 0.61,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\read_source.py",
+        "--source",
+        "examples/minimal_example/data.csv",
+        "--out",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\dataset.json"
+      ]
+    },
+    {
+      "name": "build_chart",
+      "script": "build_chart.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 0.56,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\build_chart.py",
+        "--dataset",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\dataset.json",
+        "--out",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\chart_spec.json",
+        "--config",
+        "examples/minimal_example/chart_config.json"
+      ]
+    },
+    {
+      "name": "edit_chart",
+      "script": "edit_chart.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 0.75,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\edit_chart.py",
+        "--spec",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\chart_spec.json",
+        "--dataset",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\dataset.json",
+        "--instructions",
+        "examples/minimal_example/edit_instructions.json",
+        "--out-dir",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo"
+      ]
+    },
+    {
+      "name": "render_svg",
+      "script": "render_svg.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 0.47,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\render_svg.py",
+        "--spec",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\deck_spec_edited.json",
+        "--style-config",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\config\\style_presets.json",
+        "--out",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\figure.svg"
+      ]
+    },
+    {
+      "name": "render_preview",
+      "script": "render_preview.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 1.07,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\render_preview.py",
+        "--spec",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\deck_spec_edited.json",
+        "--style-config",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\config\\style_presets.json",
+        "--png",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\render\\figure.png",
+        "--pdf",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\figure.pdf",
+        "--dpi",
+        "300",
+        "--report",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\export_report.json"
+      ]
+    },
+    {
+      "name": "validate",
+      "script": "validate_chart.py",
+      "returncode": 0,
+      "status": "ok",
+      "seconds": 0.64,
+      "command": [
+        "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\scripts\\validate_chart.py",
+        "--spec",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\deck_spec_edited.json",
+        "--svg",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\figure.svg",
+        "--dataset",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\dataset.json",
+        "--out",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\validation.json",
+        "--export-report",
+        "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\export_report.json"
+      ]
+    }
+  ],
+  "status": "completed",
+  "finished_at": "2026-12-12T15:32:57+08:00"
+}

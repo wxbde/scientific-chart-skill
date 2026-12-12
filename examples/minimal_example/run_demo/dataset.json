@@ -1,0 +1,214 @@
+{
+  "source_file": "D:\\workbuddy\\2026-12-09-15-27-39\\science-chart-skill\\examples\\minimal_example\\data.csv",
+  "source_sha256": "4eb052947e40943402af00caa88f86ca6c02169e02a3d0cf11aba8db291ebb8d",
+  "format": "csv",
+  "sheet": null,
+  "columns": [
+    "分组",
+    "处理组",
+    "对照组",
+    "误差"
+  ],
+  "rows": [
+    [
+      "野生型",
+      "12.3",
+      "8.1",
+      "0.6"
+    ],
+    [
+      "敲除组",
+      "18.7",
+      "9.4",
+      "0.9"
+    ],
+    [
+      "回补组",
+      "13.1",
+      "8.5",
+      "0.7"
+    ],
+    [
+      "抑制剂组",
+      "20.2",
+      "10.1",
+      "1.1"
+    ]
+  ],
+  "cells": [
+    {
+      "row": 2,
+      "col": 1,
+      "field": "分组",
+      "raw": "野生型",
+      "value": null,
+      "unit": "",
+      "numeric": false,
+      "flags": [
+        "empty_or_non_numeric"
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "field": "处理组",
+      "raw": "12.3",
+      "value": 12.3,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "field": "对照组",
+      "raw": "8.1",
+      "value": 8.1,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "field": "误差",
+      "raw": "0.6",
+      "value": 0.6,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "field": "分组",
+      "raw": "敲除组",
+      "value": null,
+      "unit": "",
+      "numeric": false,
+      "flags": [
+        "empty_or_non_numeric"
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "field": "处理组",
+      "raw": "18.7",
+      "value": 18.7,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "field": "对照组",
+      "raw": "9.4",
+      "value": 9.4,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "field": "误差",
+      "raw": "0.9",
+      "value": 0.9,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "field": "分组",
+      "raw": "回补组",
+      "value": null,
+      "unit": "",
+      "numeric": false,
+      "flags": [
+        "empty_or_non_numeric"
+      ]
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "field": "处理组",
+      "raw": "13.1",
+      "value": 13.1,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "field": "对照组",
+      "raw": "8.5",
+      "value": 8.5,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "field": "误差",
+      "raw": "0.7",
+      "value": 0.7,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "field": "分组",
+      "raw": "抑制剂组",
+      "value": null,
+      "unit": "",
+      "numeric": false,
+      "flags": [
+        "empty_or_non_numeric"
+      ]
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "field": "处理组",
+      "raw": "20.2",
+      "value": 20.2,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "field": "对照组",
+      "raw": "10.1",
+      "value": 10.1,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "field": "误差",
+      "raw": "1.1",
+      "value": 1.1,
+      "unit": "",
+      "numeric": true,
+      "flags": []
+    }
+  ],
+  "units_infer": {},
+  "warnings": [],
+  "n_rows": 4,
+  "n_cols": 4,
+  "header_row": 1,
+  "read_at": "2026-12-12T15:32:54+08:00"
+}

@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "description": "可复用的期刊/团队样式配置。图元只引用配色与字号阶梯，规则化施加，不做一次性手工调整。",
+  "presets": {
+    "default": {
+      "figure_width_px": 1200,
+      "figure_height_px": 800,
+      "dpi": 300,
+      "bg": "white",
+      "font_family": "sans-serif",
+      "font_size_title": 26,
+      "font_size_axis": 18,
+      "font_size_tick": 15,
+      "font_size_legend": 16,
+      "line_width": 2.5,
+      "bar_gap": 0.25,
+      "color_space": "RGB",
+      "palette": ["#2E6F9E", "#E07B39", "#4C9F70", "#B5474E", " #7B5EA7", "#C9A227"],
+      "legend_position": "upper-right",
+      "grid": true
+    },
+    "nature": {
+      "figure_width_px": 1200,
+      "figure_height_px": 820,
+      "dpi": 300,
+      "bg": "white",
+      "font_family": "sans-serif",
+      "font_size_title": 22,
+      "font_size_axis": 16,
+      "font_size_tick": 13,
+      "font_size_legend": 13,
+      "line_width": 1.8,
+      "bar_gap": 0.3,
+      "color_space": "RGB",
+      "palette": ["#1B5E8A", "#D1495B", "#2A9D8F", "#E9C46A", "#7B5EA7", "#264653"],
+      "legend_position": "upper-right",
+      "grid": false,
+      "note": "Nature 风格：细线、无网格、字号偏小"
+    },
+    "cell": {
+      "figure_width_px": 1100,
+      "figure_height_px": 760,
+      "dpi": 300,
+      "bg": "white",
+      "font_family": "sans-serif",
+      "font_size_title": 24,
+      "font_size_axis": 18,
+      "font_size_tick": 14,
+      "line_width": 2.0,
+      "bar_gap": 0.25,
+      "color_space": "RGB",
+      "palette": ["#3B6FB6", "#E45756", "#54A24B", "#EECA3B", "#B279A2", "#4C78A8"],
+      "legend_position": "upper-left",
+      "grid": false,
+      "note": "Cell 风格：较高对比配色、浅色留白"
+    }
+  }
+}

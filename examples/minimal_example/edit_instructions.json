@@ -1,0 +1,9 @@
+{
+  "instructions": [
+    {"action": "set_title", "value": "编辑后：基因型对表达量的影响（%）"},
+    {"action": "set_style_preset", "value": "cell"},
+    {"action": "require_sample_size", "value": true},
+    {"action": "set_footnote", "value": "误差线为标准差，样本量 n=3；编辑演示，数据未改。"},
+    {"action": "rename_series", "from": "对照组", "to": "野生对照"}
+  ]
+}

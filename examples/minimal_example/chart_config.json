@@ -1,0 +1,11 @@
+{
+  "chart_type": "grouped_bar",
+  "title": "不同基因型处理组的相对表达量（%）",
+  "x_label": "基因型分组",
+  "y_label": "相对表达量（%）",
+  "label_column": "分组",
+  "value_columns": ["处理组", "对照组"],
+  "error_column": "误差",
+  "style_preset": "nature",
+  "notes": "数据为示例；误差为示例标准差。样本量 n=3。误差线表示标准差。"
+}

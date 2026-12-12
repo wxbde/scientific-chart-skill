@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "description": "字体探测与回退配置。渲染时按顺序寻找第一个存在的字体，找不到则回退到 DejaVuSans 并在 validation 中记不确定性。",
+  "cjk_candidates": [
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/msyhbd.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/simsun.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "DejaVuSans"
+  ],
+  "latin_candidates": [
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "DejaVuSans"
+  ],
+  "notes": "SVG 中文字以 <text font-family=...> 保留为可编辑文本，不转曲；PNG/PDF 由 PIL 用同一字体渲染，确保 SVG 与预览一致。"
+}

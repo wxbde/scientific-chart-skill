@@ -1,0 +1,9 @@
+{
+  "overall": "pass",
+  "passed": 17,
+  "total": 17,
+  "traceable_primitives": 8,
+  "failures": [],
+  "sample_mismatches": [],
+  "verified_at": "2026-12-12T15:32:57+08:00"
+}

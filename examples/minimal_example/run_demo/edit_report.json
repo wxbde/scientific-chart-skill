@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "instructions_total": 5,
+  "applied": 5,
+  "rejected": 0,
+  "records": [
+    {
+      "version": "v001",
+      "instruction": {
+        "action": "set_title",
+        "value": "编辑后：基因型对表达量的影响（%）"
+      },
+      "action": "set_title",
+      "status": "applied",
+      "reason": "ok",
+      "spec_sha256": "44d425d9250cc86e002e2624d21164e899c2ec22066475d11650e220ff422c8f"
+    },
+    {
+      "version": "v002",
+      "instruction": {
+        "action": "set_style_preset",
+        "value": "cell"
+      },
+      "action": "set_style_preset",
+      "status": "applied",
+      "reason": "ok",
+      "spec_sha256": "ab5ba261a3eac7e8486cfb19556a2d436685fe21e96067eba5ea2de24843ccb3"
+    },
+    {
+      "version": "v003",
+      "instruction": {
+        "action": "require_sample_size",
+        "value": true
+      },
+      "action": "require_sample_size",
+      "status": "applied",
+      "reason": "ok",
+      "spec_sha256": "82f94a5eee0f0e85a769d894cc872d8693343e4fc2964a26695ba8c53953ce6f"
+    },
+    {
+      "version": "v004",
+      "instruction": {
+        "action": "set_footnote",
+        "value": "误差线为标准差，样本量 n=3；编辑演示，数据未改。"
+      },
+      "action": "set_footnote",
+      "status": "applied",
+      "reason": "ok",
+      "spec_sha256": "f2ff7a037b19a0f92ac73382d8d633691d094ae143e6d20763b3b81fc9ae0aba"
+    },
+    {
+      "version": "v005",
+      "instruction": {
+        "action": "rename_series",
+        "from": "对照组",
+        "to": "野生对照"
+      },
+      "action": "rename_series",
+      "status": "applied",
+      "reason": "ok",
+      "spec_sha256": "f0e13aca3cdb20a36db4d94519ab88fda98553fd13993a5c66807c35e704132b"
+    }
+  ],
+  "source_mapping_preserved": true,
+  "final_spec": "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\deck_spec_edited.json",
+  "revisions_dir": "D:\\workbuddy\\2026-12-09-15-27-39\\local-test\\1bd90d8a\\run_demo\\revisions",
+  "edited_at": "2026-12-12T15:32:55+08:00"
+}

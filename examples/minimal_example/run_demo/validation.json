@@ -1,0 +1,112 @@
+{
+  "overall": "pass",
+  "passed": 17,
+  "total_checks": 17,
+  "checks": [
+    {
+      "name": "svg_parseable",
+      "status": "pass",
+      "detail": "svg ok",
+      "severity": "error"
+    },
+    {
+      "name": "primitive_count_match",
+      "status": "pass",
+      "detail": "svg=8 spec=8",
+      "severity": "error"
+    },
+    {
+      "name": "value_traceable_to_source",
+      "status": "pass",
+      "detail": "traceable=8/8 ",
+      "severity": "error"
+    },
+    {
+      "name": "axis_labels_present",
+      "status": "pass",
+      "detail": "title=编辑后：基因型对表达量的影响（%） x=基因型分组 y=相对表达量（%）",
+      "severity": "error"
+    },
+    {
+      "name": "axis_unit_present",
+      "status": "pass",
+      "detail": "缺单位：",
+      "severity": "error"
+    },
+    {
+      "name": "legend_series_aligned",
+      "status": "pass",
+      "detail": "legend_fields=['处理组', '对照组'] series_fields=['处理组', '对照组'] used=['处理组', '对照组']",
+      "severity": "error"
+    },
+    {
+      "name": "error_bar_present_in_svg",
+      "status": "pass",
+      "detail": "expected=8 svg=8",
+      "severity": "error"
+    },
+    {
+      "name": "error_bar_meaning_declared",
+      "status": "pass",
+      "detail": "error_field=误差",
+      "severity": "error"
+    },
+    {
+      "name": "significance_marked",
+      "status": "pass",
+      "detail": "not required",
+      "severity": "error"
+    },
+    {
+      "name": "sample_size_marked",
+      "status": "pass",
+      "detail": "required by annotations",
+      "severity": "error"
+    },
+    {
+      "name": "svg_no_raster_image",
+      "status": "pass",
+      "detail": "vector only",
+      "severity": "error"
+    },
+    {
+      "name": "svg_text_editable",
+      "status": "pass",
+      "detail": "text_nodes=15",
+      "severity": "error"
+    },
+    {
+      "name": "svg_has_data_attributes",
+      "status": "pass",
+      "detail": "trace attrs",
+      "severity": "error"
+    },
+    {
+      "name": "cjk_font_safe",
+      "status": "pass",
+      "detail": "font=C:\\Windows\\Fonts\\msyh.ttc",
+      "severity": "error"
+    },
+    {
+      "name": "export_resolution_ok",
+      "status": "pass",
+      "detail": "dpi=300",
+      "severity": "error"
+    },
+    {
+      "name": "export_color_space_ok",
+      "status": "pass",
+      "detail": "cs=sRGB",
+      "severity": "error"
+    },
+    {
+      "name": "dataset_no_fatal_warning",
+      "status": "pass",
+      "detail": "warnings=0",
+      "severity": "error"
+    }
+  ],
+  "traceable_primitives": 8,
+  "sample_mismatches": [],
+  "validated_at": "2026-12-12T15:32:57+08:00"
+}

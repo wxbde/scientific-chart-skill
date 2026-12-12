@@ -1,0 +1,2 @@
+https://github.com/wxbde/scientific-chart-skill
+SKILL.md
