@@ -33,11 +33,19 @@ Skill 本体为 `SKILL.md`，配套：
 
 `harbor_run.py` 读取 `/input/case.json`，探测源数据路径、`case_id`、`output_contract` 与编辑指令，调用同一流水线，把可编辑 SVG、渲染 PNG/PDF 与全部证据汇总到 `/app/output/`，并生成含全部契约字段的 `result.json`。探测失败时给出候选路径清单，可按实际字段用 `--source` 手动指定。平台固定案例无需预制答案即可运行。
 
-## 五、GitHub 公开作品链接
+## 五、逐分对齐、增益证据与创新边界（v1.1.0 新增）
+
+- `SCORE_ALIGNMENT.md`：按 task.md 评分维度逐分列出"得分点→负责脚本→自检项→产物证明"，不假装覆盖，如实写边界。
+- `compare_report.json`：`baseline_compare.py` 在同一源数据上生成 naive 基线画法 vs Skill 产物，从实际文件算 9 维差异（本地实测 9/9 改善），作为使用增益的可核验证据；不伪造平台对照分数。
+- `stability_report.json`：`stability_test.py` 4 图型/规模×2 次，校验通过 + 可编辑 SVG + 映射指纹一致（本地实测 4/4）。
+- `docs/innovation_evidence.md`：逐项写清相对基础 Agent / 通用绘图库的边界与反证（含"错拼实体/篡改误差/标注出画布/占位标题→对应真检查 fail"）。
+- 真校验从 17 项增到 21 项（按需项另计）：修复科学实体假检查，新增误差数值溯源、标注在画布内、标题非占位等真检查。
+
+## 六、GitHub 公开作品链接
 
 作品公开仓库：**https://github.com/wxbde/scientific-chart-skill**。`GITHUB_URL.txt` 第一行已填写该链接，第二行指向 `SKILL.md`。评审无需登录即可打开。
 
-## 六、依赖与来源
+## 七、依赖与来源
 
 - Python 标准库 + Pillow（开源，BSD）；pypdf 可选（PDF 文本抽取）。
 - 字体：使用操作系统自带中文字体（微软雅黑/黑体/宋体/Noto Sans CJK/wqy），不随包分发，渲染时探测。
