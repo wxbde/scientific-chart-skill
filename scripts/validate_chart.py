@@ -47,9 +47,11 @@ def validate(spec: Dict[str, Any], svg_path: Path, dataset: Dict[str, Any],
     # 1. 解析 SVG 图元属性
     primitives = []
     parse_err = ""
+    _all_svg_elements = []
     try:
         root = ET.parse(str(svg_path)).getroot()
-        for el in root.iter():
+        _all_svg_elements = list(root.iter())
+        for el in _all_svg_elements:
             if el.tag.split("}")[-1] in ("rect", "circle", "polyline", "path") and el.get("data-value") is not None:
                 primitives.append({
                     "id": el.get("id", ""),
@@ -174,20 +176,106 @@ def validate(spec: Dict[str, Any], svg_path: Path, dataset: Dict[str, Any],
         add("export_color_space_ok", str(export_report.get("color_space", "")).upper() in ("SRGB", "RGB", "CMYK"),
             "cs=%s" % export_report.get("color_space"))
 
-    # 9. 科学实体名校对（若提供词表）
+    # 9. 科学实体名真核对（若提供词表）：检测近形拼写错误，不再写死 pass
+    #    词表 {entities:[标准实体]} / {aliases:{错拼:[标准]}}；只核对图面出现的英文/拉丁实体 token。
     if vocab:
-        allowed = set(vocab.get("entities", []))
-        wrong = []
-        if allowed:
-            for pr in spec_prims:
-                lab = str(pr.get("label", ""))
-                for tok in re.findall(r"[A-Za-z][A-Za-z0-9\-]{2,}", lab):
-                    if tok.lower() in {a.lower() for a in allowed}:
-                        continue
-            # 只检查词表中出现的近形拼写：检测词表实体是否被写错（编辑场景用）
-        add("scientific_entities_checked", True, "vocab_entities=%d" % len(allowed))
+        allowed = [str(a).strip() for a in (vocab.get("entities") or []) if str(a).strip()]
+        aliases = vocab.get("aliases") or {}
+        # 标准名（小写归一）与别名→标准映射
+        canon = {a.lower(): a for a in allowed}
+        alias_map = {}
+        for wrong_form, right_form in aliases.items():
+            alias_map[str(wrong_form).strip().lower()] = str(right_form).strip()
+        # 近形：与某标准实体编辑距离<=1 且长度>=4，视为疑似拼写错误（避免误伤普通英文词）
+        def _edit_distance(a: str, b: str) -> int:
+            if abs(len(a) - len(b)) > 2:
+                return 3
+            prev = list(range(len(b) + 1))
+            for i, ca in enumerate(a, 1):
+                cur = [i]
+                for j, cb in enumerate(b, 1):
+                    cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+                prev = cur
+            return prev[-1]
 
-    # 10. 空值/异常标注
+        entity_suspects = []
+        checked_tokens = 0
+        # 核对全部图面文字（标题/轴/图例/标签），科学实体可能出现在任意位置
+        svg_text_nodes = re.findall(r"<text[^>]*>(.*?)</text>", svg_text_all, re.S) if svg_text_all else []
+        all_text = " ".join(re.sub(r"<[^>]+>", "", t) for t in svg_text_nodes)
+        all_text += " " + str(spec.get("title", "")) + " " + str(spec.get("x_label", "")) + " " + str(spec.get("y_label", ""))
+        for tok in re.findall(r"[A-Za-z][A-Za-z0-9\-]{2,}", all_text):
+            tl = tok.lower()
+            # 别名命中（错拼→标准）：必须先判，不能当作合法实体放行
+            if tl in alias_map:
+                checked_tokens += 1
+                entity_suspects.append("%s→应为%s" % (tok, alias_map[tl]))
+                continue
+            if tl in canon:
+                checked_tokens += 1
+                continue
+            # 近形命中标准实体（编辑距离1，长度>=4）
+            for std in canon:
+                if len(tl) >= 4 and abs(len(tl) - len(std)) <= 1 and _edit_distance(tl, std) == 1:
+                    entity_suspects.append("%s≈%s(疑似拼错)" % (tok, canon[std]))
+                    break
+        add("scientific_entities_checked", not entity_suspects,
+            "vocab=%d checked_tokens=%d suspects=%s" %
+            (len(allowed), checked_tokens, " | ".join(entity_suspects[:5]) or "none"))
+
+    # 11. 误差线数值溯源：有 error 的图元，data-error 须等于 spec error 且对应源行误差字段存在
+    err_spec = [(p["id"], p.get("error"), p.get("row")) for p in spec_prims if p.get("error") is not None]
+    if err_spec:
+        svg_err_by_id = {}
+        for el in _all_svg_elements:
+            eid = el.get("id", "")
+            if el.get("data-error") is not None:
+                svg_err_by_id[eid] = el.get("data-error")
+        err_bad = []
+        ef = spec.get("error_field")
+        for pid, erv, row in err_spec:
+            if pid not in svg_err_by_id or not _near(svg_err_by_id[pid], erv):
+                err_bad.append("%s: SVG误差%s≠spec%s" % (pid, svg_err_by_id.get(pid), erv))
+            elif ef:
+                src_e = cell_index.get((row, ef)) or field_index.get((row, ef))
+                if src_e and src_e.get("value") is not None and not _near(erv, src_e["value"]):
+                    err_bad.append("%s: spec误差%s≠源%s" % (pid, erv, src_e["value"]))
+        add("error_value_traceable", not err_bad, "expected=%d %s" % (len(err_spec), " | ".join(err_bad[:4]) or "ok"))
+    else:
+        add("error_value_traceable", True, "no error bars needed")
+
+    # 12. 图例文字在画布内（防"图例画到画布外却 pass"）：所有 <text> 的 x/y 须在 viewBox 内
+    canvas_w, canvas_h = 960, 640
+    mw = re.search(r'width="([\d.]+)"', svg_text_all[:400]) if svg_text_all else None
+    mh = re.search(r'height="([\d.]+)"', svg_text_all[:400]) if svg_text_all else None
+    if mw:
+        canvas_w = float(mw.group(1))
+    if mh:
+        canvas_h = float(mh.group(1))
+    out_of_canvas = []
+    for el in _all_svg_elements:
+        if el.get("data-value") is None and el.tag.split("}")[-1] == "text":
+            try:
+                tx, ty = float(el.get("x", 0)), float(el.get("y", 0))
+                if tx < -2 or tx > canvas_w + 2 or ty < -2 or ty > canvas_h + 2:
+                    out_of_canvas.append("%s@(%s,%s)" % ((el.text or "")[:8], tx, ty))
+            except (TypeError, ValueError):
+                pass
+    add("annotations_within_canvas", not out_of_canvas,
+        "canvas=%dx%d out=%s" % (canvas_w, canvas_h, " | ".join(out_of_canvas[:4]) or "none"))
+
+    # 13. 标题/轴标签非占位符（防"填 lorem/示例/占位 也算存在"）
+    placeholders = {"lorem", "ipsum", "todo", "tbd", "placeholder", "示例", "占位", "标题",
+                    "x label", "y label", "test", "xLabel", "yLabel", "none", "null", "n/a"}
+    filled = []
+    for nm, val in (("title", title), ("x_label", xlabel), ("y_label", ylabel)):
+        v = str(val or "").strip().lower()
+        # 单字符轴标签（如 "X"/"Y"）是合法的科学记号，不因长度判占位；只看明确的占位词与空值
+        if not v or v in placeholders:
+            filled.append(nm)
+    add("labels_not_placeholder", not filled, "占位/缺失=%s" % (",".join(filled) or "none"))
+
+    # 10b. 空值/异常标注
     add("dataset_no_fatal_warning", not any("失败" in w or "不支持" in w for w in dataset.get("warnings", [])),
         "warnings=%d" % len(dataset.get("warnings", [])))
 
