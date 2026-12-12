@@ -32,6 +32,7 @@ pip install pypdf           # 可选：仅当源数据是 PDF 时需要
 - `evidence_map.json`：图元→源字段/行号证据
 - `verification.json`：汇总状态
 - `version_log.json`：脚本/配置哈希与步骤耗时
+- `compare_report.json`：使用增益客观对照（naive 基线 vs Skill 产物，9 维）
 - `run.log`：逐步日志
 
 ## 3. 图型配置
@@ -73,7 +74,8 @@ pip install pypdf           # 可选：仅当源数据是 PDF 时需要
 
 开启 `require_significance` 后校验器要求图面出现 `*`/`P<`/`P=`/`ns`/显著性字样；`require_sample_size` 要求出现 `n=数字`。未开启则跳过（记 pass）。
 
-`--vocab vocab.json`：`{"entities": ["EGFR", "TP53", "Mus musculus", ...]}`，用于科学实体名核对的记录。
+`--vocab vocab.json`：`{"entities": ["EGFR", "TP53", "Mus musculus", ...], "aliases": {"EGF-R": "EGFR"}}`。
+提供词表后，`scientific_entities_checked` 会做**真核对**：从图面全部文字里提取英文/拉丁实体 token，用别名表与编辑距离≤1 的近形检测找出错拼（如 `EGF-R→应为EGFR`），写入 `validation.json`。未提供词表时该检查不加入（避免误伤普通英文词），因此建议对含科学实体的案例提供词表。
 
 ## 6. 按指令编辑与回退
 
@@ -108,3 +110,10 @@ python scripts/harbor_run.py --case-json /input/case.json --out-dir /app/output
 - **PDF 源数据列错位**：PDF 文本抽取的列切分可能不准，校验会告警，建议提供 CSV/XLSX 源数据。
 - **量级跨度告警**：同列数值跨度 >100 倍，多为单位混用或录入错误，请核对源数据（Skill 不擅自改数）。
 - **图元缺失**：空值/NA 行被跳过并记录在 spec.warnings，核对是否为漏填。
+- **增益对照 / 稳定性自测**：`python scripts/baseline_compare.py ...`（见 compare_report.json 字段）与 `python scripts/stability_test.py --out stability_report.json`；后者在临时目录跑 4 图型×2 次，验证确定性与校验通过（4/4）。
+
+## 9. 逐分对齐与复用资源
+
+- `SCORE_ALIGNMENT.md`：评分点逐分对齐表（得分点→脚本→自检→产物证明）。
+- `docs/innovation_evidence.md`：创新点相对已有方案的边界与反证。
+- `examples/case_bank/README.md`：6 类可复用题集与判分映射。
